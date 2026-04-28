@@ -3,85 +3,84 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../types';
-import { COLORS } from '../constants/colors';
+import { RootStackParamList, Note } from '../types';
+import { getColors } from '../constants/colors';
 import { TYPOGRAPHY } from '../constants/typography';
 import { Header } from '../components/Header';
 import { Button } from '../components/Button';
 import { ConfirmModal } from '../components/ConfirmModal';
+import { useTheme } from '../context/ThemeContext';
+import { formatDate } from '../utils/formatDate';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'NoteDetail'>;
 
 interface NoteDetailScreenProps extends Props {
+  notes: Note[];
   onDeleteNote: (id: string) => void;
 }
-
-const formatDate = (date: Date): string => {
-  const now = new Date();
-  const diff = now.getTime() - date.getTime();
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-
-  const timeStr = date.toLocaleTimeString('tr-TR', {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-
-  if (days === 0) {
-    return `Bugün, ${timeStr}`;
-  } else if (days === 1) {
-    return `Dün, ${timeStr}`;
-  } else if (days < 7) {
-    return `${days} gün önce`;
-  } else {
-    return date.toLocaleDateString('tr-TR', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  }
-};
 
 export const NoteDetailScreen: React.FC<NoteDetailScreenProps> = ({
   navigation,
   route,
+  notes,
   onDeleteNote,
 }) => {
-  const { note } = route.params;
+  const { noteId } = route.params;
+  const note = notes.find((item) => item.id === noteId);
+  const { theme } = useTheme();
+  const colors = getColors(theme);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleDelete = () => {
+    if (!note) {
+      return;
+    }
+
     onDeleteNote(note.id);
     setShowDeleteModal(false);
     navigation.navigate('Home');
   };
 
   const handleEdit = () => {
-    navigation.navigate('EditNote', { note });
+    navigation.navigate('EditNote', { noteId });
   };
 
+  if (!note) {
+    return (
+      <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+        <Header title="Not Detayı" showBack />
+        <View style={styles.missingContainer}>
+          <Text style={[styles.missingText, { color: colors.textSecondary }]}>
+            Not bulunamadı.
+          </Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <Header
         title="Not Detayı"
         showBack
-        rightIcon={<Text style={styles.editIcon}>✎</Text>}
+        rightIcon={<Text style={[styles.editIcon, { color: colors.textPrimary }]}>✎</Text>}
         onRightPress={handleEdit}
       />
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.content}
       >
-        <Text style={styles.title}>{note.title}</Text>
-        <Text style={styles.date}>{formatDate(note.createdAt)}</Text>
-        <View style={styles.card}>
-          <Text style={styles.contentText}>{note.content}</Text>
+        <Text style={[styles.title, { color: colors.textPrimary }]}>{note.title}</Text>
+        <Text style={[styles.date, { color: colors.accent }]}>{formatDate(note.createdAt, true)}</Text>
+        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+          <Text style={[styles.contentText, { color: colors.textPrimary }]}>{note.content}</Text>
         </View>
       </ScrollView>
-      <View style={styles.footer}>
+      <View style={[styles.footer, { backgroundColor: colors.background, borderTopColor: colors.border }]}>
         <Button
           title="Notu Sil"
           onPress={() => setShowDeleteModal(true)}
@@ -105,7 +104,6 @@ export const NoteDetailScreen: React.FC<NoteDetailScreenProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
   },
   scrollView: {
     flex: 1,
@@ -113,19 +111,25 @@ const styles = StyleSheet.create({
   content: {
     padding: 20,
   },
+  missingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  missingText: {
+    fontSize: TYPOGRAPHY.body.fontSize,
+  },
   title: {
     fontSize: 24,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     marginBottom: 8,
   },
   date: {
     fontSize: TYPOGRAPHY.caption.fontSize,
-    color: COLORS.accent,
     marginBottom: 16,
   },
   card: {
-    backgroundColor: COLORS.surface,
     borderRadius: 16,
     padding: 16,
     shadowColor: '#000',
@@ -136,17 +140,13 @@ const styles = StyleSheet.create({
   },
   contentText: {
     fontSize: TYPOGRAPHY.body.fontSize,
-    color: COLORS.textPrimary,
     lineHeight: 24,
   },
   editIcon: {
     fontSize: 22,
-    color: COLORS.textPrimary,
   },
   footer: {
     padding: 20,
-    backgroundColor: COLORS.background,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
   },
 });

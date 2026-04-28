@@ -8,6 +8,6 @@ export interface Note {
 export type RootStackParamList = {
   Home: undefined;
   AddNote: undefined;
-  NoteDetail: { note: Note };
-  EditNote: { note: Note };
+  NoteDetail: { noteId: string };
+  EditNote: { noteId: string };
 };

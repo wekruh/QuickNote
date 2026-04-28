@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, TextInput, StyleSheet, TextInputProps } from 'react-native';
-import { COLORS } from '../constants/colors';
+import { getColors } from '../constants/colors';
 import { TYPOGRAPHY } from '../constants/typography';
+import { useTheme } from '../context/ThemeContext';
 
 interface InputProps extends TextInputProps {
   label: string;
@@ -21,19 +22,27 @@ export const Input: React.FC<InputProps> = ({
   height,
   ...rest
 }) => {
+  const { theme } = useTheme();
+  const colors = getColors(theme);
+
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, { color: colors.textPrimary }]}>{label}</Text>
       <TextInput
         style={[
           styles.input,
+          {
+            backgroundColor: colors.inputBackground,
+            borderColor: colors.border,
+            color: colors.textPrimary,
+          },
           multiline && styles.multiline,
           height ? { height } : undefined,
         ]}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={COLORS.textSecondary}
+        placeholderTextColor={colors.textSecondary}
         multiline={multiline}
         textAlignVertical={multiline ? 'top' : 'center'}
         {...rest}
@@ -49,18 +58,14 @@ const styles = StyleSheet.create({
   label: {
     fontSize: TYPOGRAPHY.body.fontSize,
     fontWeight: '600',
-    color: COLORS.textPrimary,
     marginBottom: 8,
   },
   input: {
-    backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: TYPOGRAPHY.body.fontSize,
-    color: COLORS.textPrimary,
   },
   multiline: {
     paddingTop: 12,

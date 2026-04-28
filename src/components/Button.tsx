@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet, ActivityIndicator } from 'react-native';
-import { COLORS } from '../constants/colors';
+import { getColors } from '../constants/colors';
 import { TYPOGRAPHY } from '../constants/typography';
+import { useTheme } from '../context/ThemeContext';
 
 interface ButtonProps {
   title: string;
@@ -18,16 +19,19 @@ export const Button: React.FC<ButtonProps> = ({
   disabled = false,
   loading = false,
 }) => {
+  const { theme } = useTheme();
+  const colors = getColors(theme);
+
   const getBackgroundColor = () => {
-    if (disabled) return '#94A3B8';
+    if (disabled) return colors.textMuted;
     switch (variant) {
       case 'danger':
-        return COLORS.danger;
+        return colors.danger;
       case 'secondary':
-        return COLORS.textSecondary;
+        return colors.textSecondary;
       case 'primary':
       default:
-        return COLORS.primary;
+        return colors.primary;
     }
   };
 
@@ -42,9 +46,9 @@ export const Button: React.FC<ButtonProps> = ({
       disabled={disabled || loading}
     >
       {loading ? (
-        <ActivityIndicator color={COLORS.surface} />
+        <ActivityIndicator color={colors.surface} />
       ) : (
-        <Text style={styles.text}>{title}</Text>
+        <Text style={[styles.text, { color: colors.surface }]}>{title}</Text>
       )}
     </Pressable>
   );
@@ -62,7 +66,6 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   text: {
-    color: COLORS.surface,
     fontSize: TYPOGRAPHY.button.fontSize,
     fontWeight: TYPOGRAPHY.button.fontWeight,
   },

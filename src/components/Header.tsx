@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { COLORS } from '../constants/colors';
-import { TYPOGRAPHY } from '../constants/typography';
+import { getColors } from '../constants/colors';
+import { useTheme } from '../context/ThemeContext';
 
 interface HeaderProps {
   title: string;
@@ -18,9 +18,11 @@ export const Header: React.FC<HeaderProps> = ({
   onRightPress,
 }) => {
   const navigation = useNavigation();
+  const { theme } = useTheme();
+  const colors = getColors(theme);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
       <View style={styles.leftContainer}>
         {showBack && (
           <Pressable
@@ -30,11 +32,11 @@ export const Header: React.FC<HeaderProps> = ({
               pressed && styles.pressed,
             ]}
           >
-            <Text style={styles.backIcon}>‹</Text>
+            <Text style={[styles.backIcon, { color: colors.textPrimary }]}>‹</Text>
           </Pressable>
         )}
       </View>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
       <View style={styles.rightContainer}>
         {rightIcon && onRightPress && (
           <Pressable
@@ -59,9 +61,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 8,
-    backgroundColor: COLORS.surface,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
   },
   leftContainer: {
     width: 48,
@@ -75,7 +75,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textPrimary,
     textAlign: 'center',
   },
   iconButton: {
@@ -86,7 +85,6 @@ const styles = StyleSheet.create({
   },
   backIcon: {
     fontSize: 32,
-    color: COLORS.textPrimary,
     fontWeight: '300',
   },
   pressed: {

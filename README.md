@@ -1,97 +1,117 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# QuickNote — Mini Sprint
 
-# Getting Started
+QuickNote, alışveriş sırasında hızlıca not oluşturmak, notları listelemek, detayını görmek, düzenlemek ve silmek için hazırlanmış küçük bir React Native uygulamasıdır.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Özellikler
 
-## Step 1: Start Metro
+- Home ekranında not listeleme
+- Not yokken boş state gösterimi
+- Floating `+` butonu ile not ekleme ekranına geçiş
+- Başlık ve içerik girerek not kaydetme
+- Kaydedilen notu Home ekranında gösterme
+- Nota dokununca Note Detail ekranına geçiş
+- Detay ekranında notun tam görünümünü gösterme
+- Detay ekranında silme onay modalı ile not silme
+- Silme sonrası Home ekranına dönme ve listeyi güncelleme
+- React Navigation ile ekran geçişleri
+- `useState` ile note state yönetimi
+- `FlatList` ile not listeleme
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Bonus Özellikler
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Dark mode desteği
+- Edit note ekranı ve güncelleme akışı
+- Swipe-to-delete desteği
+- Swipe-to-delete için silme onayı
+- Reusable UI component yapısı
 
-```sh
-# Using npm
-npm start
+## Kullanılan Teknolojiler
 
-# OR using Yarn
-yarn start
+- React Native CLI
+- React Native 0.85.2
+- React 19.2.3
+- TypeScript
+- React Navigation Native Stack
+- React Native Safe Area Context
+- React Native Screens
+- Jest
+- ESLint
+
+## Kurulum
+
+Bağımlılıkları yükleyin:
+
+```bash
+npm install
 ```
 
-## Step 2: Build and run your app
+iOS için, macOS ortamında Pod bağımlılıklarını yükleyin:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+cd ios && pod install && cd ..
+```
 
-### Android
+## Android Çalıştırma
 
-```sh
-# Using npm
+Android emülatörünü başlatın veya fiziksel cihaz bağlayın, ardından:
+
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+## iOS Çalıştırma
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+iOS simülatörünü başlatın veya fiziksel cihaz bağlayın, ardından:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Kontrol Komutları
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm run lint
+npx tsc --noEmit
+npm test -- --runInBand
+```
 
-## Step 3: Modify your app
+## Proje Yapısı
 
-Now that you have successfully run the app, let's make changes!
+```text
+QuickNote/
+├── App.tsx
+├── src/
+│   ├── components/
+│   │   ├── Button.tsx
+│   │   ├── ConfirmModal.tsx
+│   │   ├── EmptyState.tsx
+│   │   ├── Header.tsx
+│   │   ├── Input.tsx
+│   │   └── NoteCard.tsx
+│   ├── constants/
+│   │   ├── colors.ts
+│   │   ├── layout.ts
+│   │   └── typography.ts
+│   ├── context/
+│   │   └── ThemeContext.tsx
+│   ├── screens/
+│   │   ├── AddNoteScreen.tsx
+│   │   ├── EditNoteScreen.tsx
+│   │   ├── HomeScreen.tsx
+│   │   └── NoteDetailScreen.tsx
+│   ├── types/
+│   │   └── index.ts
+│   └── utils/
+│       └── formatDate.ts
+├── android/
+├── ios/
+└── package.json
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Figma
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+https://www.figma.com/design/RZ8frXfpT0ZZNrGa0jkeS3/QuickNote-%E2%80%94-Mini-Sprint-UI?node-id=0-1&t=XmVGGdZCRV8oxJ9L-1
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Teslim Notu
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Bu proje Pratech PRT-CASE-MOBİL case çalışması için hazırlanmıştır.

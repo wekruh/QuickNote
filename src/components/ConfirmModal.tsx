@@ -7,8 +7,9 @@ import {
   StyleSheet,
   TouchableWithoutFeedback,
 } from 'react-native';
-import { COLORS } from '../constants/colors';
+import { getColors } from '../constants/colors';
 import { TYPOGRAPHY } from '../constants/typography';
+import { useTheme } from '../context/ThemeContext';
 
 interface ConfirmModalProps {
   visible: boolean;
@@ -31,6 +32,9 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   onCancel,
   variant = 'primary',
 }) => {
+  const { theme } = useTheme();
+  const colors = getColors(theme);
+
   return (
     <Modal
       visible={visible}
@@ -41,30 +45,29 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
       <TouchableWithoutFeedback onPress={onCancel}>
         <View style={styles.overlay}>
           <TouchableWithoutFeedback>
-            <View style={styles.modalContainer}>
-              <Text style={styles.title}>{title}</Text>
-              <Text style={styles.message}>{message}</Text>
+            <View style={[styles.modalContainer, { backgroundColor: colors.surface }]}>
+              <Text style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
+              <Text style={[styles.message, { color: colors.textSecondary }]}>{message}</Text>
               <View style={styles.buttonContainer}>
                 <Pressable
                   style={({ pressed }) => [
                     styles.button,
-                    styles.cancelButton,
+                    { backgroundColor: colors.iconCircleBg },
                     pressed && styles.pressed,
                   ]}
                   onPress={onCancel}
                 >
-                  <Text style={styles.cancelText}>{cancelText}</Text>
+                  <Text style={[styles.cancelText, { color: colors.textPrimary }]}>{cancelText}</Text>
                 </Pressable>
                 <Pressable
                   style={({ pressed }) => [
                     styles.button,
-                    styles.confirmButton,
-                    variant === 'danger' && styles.dangerButton,
+                    { backgroundColor: variant === 'danger' ? colors.danger : colors.primary },
                     pressed && styles.pressed,
                   ]}
                   onPress={onConfirm}
                 >
-                  <Text style={styles.confirmText}>{confirmText}</Text>
+                  <Text style={[styles.confirmText, { color: colors.surface }]}>{confirmText}</Text>
                 </Pressable>
               </View>
             </View>
@@ -84,7 +87,6 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   modalContainer: {
-    backgroundColor: COLORS.surface,
     borderRadius: 16,
     padding: 24,
     width: '100%',
@@ -93,12 +95,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.textPrimary,
     marginBottom: 8,
   },
   message: {
     fontSize: TYPOGRAPHY.body.fontSize,
-    color: COLORS.textSecondary,
     marginBottom: 24,
     lineHeight: 22,
   },
@@ -113,24 +113,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  cancelButton: {
-    backgroundColor: '#E8EDF3',
-  },
-  confirmButton: {
-    backgroundColor: COLORS.primary,
-  },
-  dangerButton: {
-    backgroundColor: COLORS.danger,
-  },
   cancelText: {
     fontSize: TYPOGRAPHY.button.fontSize,
     fontWeight: TYPOGRAPHY.button.fontWeight,
-    color: COLORS.textPrimary,
   },
   confirmText: {
     fontSize: TYPOGRAPHY.button.fontSize,
     fontWeight: TYPOGRAPHY.button.fontWeight,
-    color: COLORS.surface,
   },
   pressed: {
     opacity: 0.8,

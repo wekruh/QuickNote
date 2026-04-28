@@ -3,18 +3,19 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types';
-import { COLORS } from '../constants/colors';
+import { getColors } from '../constants/colors';
 import { TYPOGRAPHY } from '../constants/typography';
 import { Header } from '../components/Header';
 import { Input } from '../components/Input';
 import { Button } from '../components/Button';
+import { useTheme } from '../context/ThemeContext';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'AddNote'>;
 
@@ -26,6 +27,8 @@ export const AddNoteScreen: React.FC<AddNoteScreenProps> = ({
   navigation,
   onAddNote,
 }) => {
+  const { theme } = useTheme();
+  const colors = getColors(theme);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
 
@@ -39,7 +42,7 @@ export const AddNoteScreen: React.FC<AddNoteScreenProps> = ({
   const isValid = title.trim().length > 0 && content.trim().length > 0;
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <Header title="Yeni Not" showBack />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -64,11 +67,11 @@ export const AddNoteScreen: React.FC<AddNoteScreenProps> = ({
             multiline
             height={200}
           />
-          <Text style={styles.helperText}>
-            Notun sadece bu oturumda saklanır.
+          <Text style={[styles.helperText, { color: colors.textSecondary }]}>
+            Notlarınız cihazınızda saklanır.
           </Text>
         </ScrollView>
-        <View style={styles.footer}>
+        <View style={[styles.footer, { backgroundColor: colors.background, borderTopColor: colors.border }]}>
           <Button title="Kaydet" onPress={handleSave} disabled={!isValid} />
         </View>
       </KeyboardAvoidingView>
@@ -79,7 +82,6 @@ export const AddNoteScreen: React.FC<AddNoteScreenProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
   },
   keyboardView: {
     flex: 1,
@@ -92,13 +94,10 @@ const styles = StyleSheet.create({
   },
   helperText: {
     fontSize: TYPOGRAPHY.caption.fontSize,
-    color: COLORS.textSecondary,
     marginTop: 8,
   },
   footer: {
     padding: 20,
-    backgroundColor: COLORS.background,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
   },
 });
